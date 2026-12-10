@@ -26,20 +26,34 @@ def test_model_helpers_delegate_to_hugging_face(monkeypatch):
         def from_pretrained(name):
             return {"model": name}
 
-    monkeypatch.setitem(__import__("sys").modules, "transformers", type("T", (), {
-        "AutoTokenizer": FakeAutoTokenizer,
-        "AutoModelForCausalLM": FakeAutoModel,
-    })())
+    monkeypatch.setitem(
+        __import__("sys").modules,
+        "transformers",
+        type(
+            "T",
+            (),
+            {
+                "AutoTokenizer": FakeAutoTokenizer,
+                "AutoModelForCausalLM": FakeAutoModel,
+            },
+        )(),
+    )
 
     assert load_tokenizer("demo")["tokenizer"] == "demo"
     assert load_base_model("demo")["model"] == "demo"
 
 
-def test_prepare_model_for_training_returns_peft_ready_model():
-    class FakeModel:
-        is_prepared = False
+def test_prepare_model_for_training_returns_peft_ready_model(monkeypatch):
+    import peft
 
-    result = prepare_model_for_training(FakeModel())
+    base = object()
+    adapter = object()
 
-    assert result is not None
-    assert getattr(result, "is_prepared", False)
+    def fake_get_peft_model(model, config):
+        assert model is base
+        assert config.r == 4
+        assert "c_attn" in config.target_modules
+        return adapter
+
+    monkeypatch.setattr(peft, "get_peft_model", fake_get_peft_model)
+    assert prepare_model_for_training(base) is adapter

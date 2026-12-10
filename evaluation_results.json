@@ -1,0 +1,76 @@
+{
+  "base_model": {
+    "total_examples": 6,
+    "correct_predictions": 0,
+    "accuracy": 0.0,
+    "predictions": [
+      {
+        "text": "Requests become slow when many users connect.",
+        "label": "performance",
+        "prediction": "unknown"
+      },
+      {
+        "text": "A valid user is rejected by the login endpoint.",
+        "label": "authentication",
+        "prediction": "unknown"
+      },
+      {
+        "text": "Queries fail because the database pool is full.",
+        "label": "database",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The deployed service cannot connect to its cache.",
+        "label": "networking",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The application crashes while starting the new release.",
+        "label": "deployment",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The application uses the wrong configured port.",
+        "label": "configuration",
+        "prediction": "unknown"
+      }
+    ]
+  },
+  "fine_tuned_model": {
+    "total_examples": 6,
+    "correct_predictions": 0,
+    "accuracy": 0.0,
+    "predictions": [
+      {
+        "text": "Requests become slow when many users connect.",
+        "label": "performance",
+        "prediction": "unknown"
+      },
+      {
+        "text": "A valid user is rejected by the login endpoint.",
+        "label": "authentication",
+        "prediction": "unknown"
+      },
+      {
+        "text": "Queries fail because the database pool is full.",
+        "label": "database",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The deployed service cannot connect to its cache.",
+        "label": "networking",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The application crashes while starting the new release.",
+        "label": "deployment",
+        "prediction": "unknown"
+      },
+      {
+        "text": "The application uses the wrong configured port.",
+        "label": "configuration",
+        "prediction": "unknown"
+      }
+    ]
+  }
+}

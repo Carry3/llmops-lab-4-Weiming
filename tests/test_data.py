@@ -29,3 +29,24 @@ def test_tokenize_dataset_uses_tokenizer():
     assert len(result) == 1
     assert "input_ids" in result[0]
     assert "labels" in result[0]
+
+
+def test_invalid_examples_are_rejected():
+    import pytest
+
+    for example in (
+        {},
+        {"text": " ", "label": "database"},
+        {"text": "issue", "label": "unsupported"},
+    ):
+        with pytest.raises(ValueError):
+            prepare_example(example)
+
+
+def test_padding_is_excluded_from_loss():
+    def tokenizer(text, **kwargs):
+        assert "Label: database" in text
+        return {"input_ids": [1, 2, 0], "attention_mask": [1, 1, 0]}
+
+    result = tokenize_dataset([{"text": "db failed", "label": "database"}], tokenizer)
+    assert result[0]["labels"] == [1, 2, -100]

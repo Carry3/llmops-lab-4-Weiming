@@ -5,3 +5,5 @@ __pycache__/
 *.py[cod]
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/model/
+!artifacts/model/**
